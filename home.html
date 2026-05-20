@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The VSF Digest — Dispatch 001</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Lato:wght@300;400;700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{--sage:#4a7c59;--sage-dark:#2e5c3e;--sage-mid:#6a9e7a;--sage-pale:#ddeee3;--cream:#fffef9;--linen:#f7f3ec;--text:#1c2b1f;--text-mid:#3d5c45;--text-light:#6b8c72;--border:#c2d9c8;}
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{background:#c8d9cc;font-family:'EB Garamond',serif;color:var(--text);padding:40px 16px;}
+  .page{display:none;}.page.active{display:block;}
+  .newsletter{max-width:660px;margin:0 auto;background:var(--cream);border:1px solid var(--border);}
+  .header{padding:48px 44px 36px;text-align:center;border-bottom:2px solid var(--sage-dark);}
+  .header-eyebrow{font-family:'Lato',sans-serif;font-weight:400;font-size:10px;letter-spacing:4px;color:var(--text-mid);text-transform:uppercase;margin-bottom:18px;}
+  .newsletter-title{font-family:'Playfair Display',serif;font-size:62px;font-weight:700;color:var(--sage-dark);letter-spacing:1px;line-height:1;}
+  .title-rule{width:60px;height:2px;background:var(--sage);margin:18px auto 14px;}
+  .newsletter-sub{font-family:'EB Garamond',serif;font-style:italic;font-size:18px;color:var(--text-mid);font-weight:500;}
+  .issue-meta{display:flex;justify-content:center;align-items:center;gap:16px;margin-top:20px;padding-top:16px;border-top:1px solid var(--border);}
+  .issue-meta span{font-family:'Lato',sans-serif;font-weight:400;font-size:10px;letter-spacing:2px;color:var(--text-mid);text-transform:uppercase;}
+  .issue-meta .sep{color:var(--sage);font-size:16px;}
+  .opening{padding:36px 44px;background:var(--sage-dark);border-bottom:2px solid var(--sage);}
+  .section-tag{font-family:'Lato',sans-serif;font-weight:700;font-size:9px;letter-spacing:4px;color:var(--sage-pale);text-transform:uppercase;margin-bottom:16px;}
+  .opening p{font-size:17.5px;line-height:1.95;color:#f0f7f2;}
+  .opening-sign{margin-top:18px;font-family:'Playfair Display',serif;font-style:italic;font-size:16px;color:var(--sage-pale);text-align:right;}
+  .section{padding:36px 44px;border-bottom:1px solid var(--border);background:var(--cream);}
+  .section-tag-dark{font-family:'Lato',sans-serif;font-weight:700;font-size:9px;letter-spacing:4px;color:var(--sage);text-transform:uppercase;margin-bottom:10px;}
+  .section-heading{font-family:'Playfair Display',serif;font-size:30px;font-weight:700;color:var(--text);margin-bottom:4px;line-height:1.2;}
+  .section-meta{font-family:'Lato',sans-serif;font-size:10.5px;letter-spacing:1.5px;color:var(--text-light);text-transform:uppercase;margin-bottom:20px;padding-bottom:16px;border-bottom:1px solid var(--border);}
+  .section p{font-size:17px;line-height:1.95;color:var(--text);margin-bottom:14px;}
+  .takeaways{margin-top:22px;border:1px solid var(--border);}
+  .takeaways-header{padding:11px 20px;background:var(--sage-dark);font-family:'Lato',sans-serif;font-weight:700;font-size:9px;letter-spacing:3px;color:#fff;text-transform:uppercase;}
+  .takeaway{padding:14px 20px;border-bottom:1px solid var(--border);display:flex;gap:16px;align-items:flex-start;background:var(--linen);}
+  .takeaway:last-child{border-bottom:none;}
+  .takeaway-num{font-family:'Playfair Display',serif;font-style:italic;font-size:24px;color:var(--sage-mid);line-height:1.1;flex-shrink:0;width:22px;}
+  .takeaway-text{font-size:16px;line-height:1.8;color:var(--text);}
+  .event{margin-bottom:18px;border:1px solid var(--border);}
+  .event-header{padding:10px 18px;background:var(--sage-dark);display:flex;justify-content:space-between;align-items:center;}
+  .event-date{font-family:'Lato',sans-serif;font-weight:700;font-size:9px;letter-spacing:1.5px;color:#fff;text-transform:uppercase;}
+  .event-badge{font-family:'Lato',sans-serif;font-size:8.5px;letter-spacing:1px;color:var(--sage-pale);text-transform:uppercase;background:var(--sage);padding:3px 8px;}
+  .event-body{padding:18px 20px;background:var(--linen);}
+  .event-title{font-family:'Playfair Display',serif;font-size:21px;font-weight:700;color:var(--text);margin-bottom:10px;}
+  .event-text{font-size:16px;line-height:1.9;color:var(--text);}
+  .notice{background:var(--linen);border:1px solid var(--sage);border-left:4px solid var(--sage-dark);padding:18px 20px;margin-top:6px;}
+  .notice-title{font-family:'Lato',sans-serif;font-weight:700;font-size:11px;color:var(--sage-dark);letter-spacing:1px;margin-bottom:8px;text-transform:uppercase;}
+  .notice-text{font-size:16px;line-height:1.85;color:var(--text);}
+  .poll-section{padding:36px 44px;background:var(--linen);border-bottom:1px solid var(--border);}
+  .poll-intro{font-size:17px;line-height:1.9;color:var(--text);margin-bottom:22px;}
+  .poll-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:20px;}
+  .poll-item{background:var(--cream);border:1px solid var(--border);padding:13px 16px;display:flex;align-items:center;gap:12px;}
+  .poll-n{font-family:'Playfair Display',serif;font-style:italic;font-size:24px;color:var(--sage);flex-shrink:0;line-height:1;}
+  .poll-label{font-size:15px;color:var(--text);line-height:1.4;}
+  .footer{padding:36px 44px;text-align:center;background:var(--sage-dark);}
+  .footer-verse{font-family:'Playfair Display',serif;font-style:italic;font-size:18px;color:#fff;line-height:1.8;margin-bottom:8px;}
+  .footer-ref{font-family:'Lato',sans-serif;font-size:10px;letter-spacing:3px;color:var(--sage-pale);text-transform:uppercase;margin-bottom:20px;}
+  .footer-rule{width:40px;height:1px;background:rgba(255,255,255,0.25);margin:0 auto 16px;}
+  .footer-org{font-family:'Lato',sans-serif;font-weight:300;font-size:9px;letter-spacing:2px;color:rgba(255,255,255,0.5);text-transform:uppercase;}
+  .btn{display:inline-block;padding:11px 22px;background:var(--sage-dark);color:#fff;font-family:'Lato',sans-serif;font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;border:none;cursor:pointer;margin-top:14px;}
+  .btn-center{text-align:center;margin-top:18px;}
+  .form-card{max-width:500px;margin:0 auto;background:var(--cream);border:1px solid var(--border);}
+  .form-header{background:var(--sage-dark);padding:32px;text-align:center;}
+  .form-header .tag{font-family:'Lato',sans-serif;font-size:9px;letter-spacing:4px;color:rgba(255,255,255,0.6);text-transform:uppercase;margin-bottom:10px;}
+  .form-header h1{font-family:'Playfair Display',serif;font-size:26px;color:#fff;font-weight:700;line-height:1.25;margin-bottom:6px;}
+  .form-header p{font-size:13px;color:rgba(255,255,255,0.7);}
+  .form-body{padding:28px 32px;}
+  .field{margin-bottom:20px;}
+  label{display:block;font-family:'Lato',sans-serif;font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--sage-dark);margin-bottom:7px;}
+  input,textarea{width:100%;padding:12px 14px;border:1px solid var(--border);background:var(--linen);font-family:'EB Garamond',serif;font-size:16px;color:var(--text);outline:none;}
+  input:focus,textarea:focus{border-color:var(--sage);}
+  textarea{height:90px;resize:vertical;}
+  .back-link{font-family:'Lato',sans-serif;font-size:10px;letter-spacing:2px;color:var(--text-light);text-transform:uppercase;cursor:pointer;margin-bottom:20px;display:inline-block;}
+  .option{display:flex;align-items:center;gap:14px;padding:13px 16px;border:1px solid var(--border);background:var(--linen);margin-bottom:10px;cursor:pointer;transition:all 0.15s;}
+  .option:hover{border-color:var(--sage);background:var(--sage-pale);}
+  .option.selected{border-color:var(--sage-dark);background:var(--sage-pale);}
+  .option-check{width:20px;height:20px;border:2px solid var(--border);border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;}
+  .option.selected .option-check{background:var(--sage-dark);border-color:var(--sage-dark);}
+  .option.selected .option-check::after{content:'';width:8px;height:8px;background:#fff;border-radius:50%;}
+  .option-num{font-family:'Playfair Display',serif;font-style:italic;font-size:20px;color:var(--sage-mid);flex-shrink:0;}
+  .option-label{font-size:15px;color:var(--text);}
+  .responses{margin-top:24px;border-top:1px solid var(--border);padding-top:20px;}
+  .responses-title{font-family:'Lato',sans-serif;font-size:9px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--text-light);margin-bottom:14px;}
+  .response-item{padding:11px 14px;background:var(--linen);border:1px solid var(--border);margin-bottom:8px;}
+  .response-name{font-weight:700;font-size:14px;color:var(--sage-dark);margin-bottom:3px;}
+  .response-item-text{font-size:14px;color:var(--text-mid);}
+  .no-entries{font-size:14px;color:var(--text-light);font-style:italic;text-align:center;padding:16px 0;}
+  .result-row{margin-bottom:16px;}
+  .result-label{font-size:14px;color:var(--text);margin-bottom:5px;display:flex;justify-content:space-between;}
+  .result-label span{font-weight:700;color:var(--sage-dark);}
+  .bar-bg{height:8px;background:var(--border);}
+  .bar-fill{height:8px;background:var(--sage-dark);transition:width 0.6s ease;}
+  .success-msg{text-align:center;padding:16px 0;}
+  .success-msg h2{font-family:'Playfair Display',serif;font-size:24px;color:var(--sage-dark);margin-bottom:8px;}
+  .success-msg p{font-size:15px;color:var(--text-mid);line-height:1.7;}
+
+  /* COORDINATOR DASHBOARD */
+  .dashboard{max-width:660px;margin:0 auto;}
+  .dash-header{background:var(--sage-dark);padding:32px 36px;border-bottom:3px solid var(--sage);}
+  .dash-header h1{font-family:'Playfair Display',serif;font-size:32px;color:#fff;font-weight:700;margin-bottom:4px;}
+  .dash-header p{font-family:'Lato',sans-serif;font-size:10px;letter-spacing:3px;color:var(--sage-pale);text-transform:uppercase;}
+  .dash-body{background:var(--cream);border:1px solid var(--border);}
+  .dash-section{padding:28px 32px;border-bottom:1px solid var(--border);}
+  .dash-section:last-child{border-bottom:none;}
+  .dash-section-title{font-family:'Lato',sans-serif;font-weight:700;font-size:9px;letter-spacing:4px;color:var(--sage);text-transform:uppercase;margin-bottom:6px;}
+  .dash-section-heading{font-family:'Playfair Display',serif;font-size:22px;font-weight:700;color:var(--text);margin-bottom:16px;}
+  .stat-row{display:flex;gap:12px;margin-bottom:20px;}
+  .stat-box{flex:1;background:var(--sage-dark);padding:16px;text-align:center;}
+  .stat-num{font-family:'Playfair Display',serif;font-size:36px;color:#fff;line-height:1;}
+  .stat-label{font-family:'Lato',sans-serif;font-size:9px;letter-spacing:2px;color:var(--sage-pale);text-transform:uppercase;margin-top:4px;}
+
+  /* PASSWORD SCREEN */
+  .lock-screen{max-width:400px;margin:0 auto;background:var(--cream);border:1px solid var(--border);}
+  .lock-header{background:var(--sage-dark);padding:32px;text-align:center;}
+  .lock-header h1{font-family:'Playfair Display',serif;font-size:26px;color:#fff;margin-bottom:6px;}
+  .lock-header p{font-family:'Lato',sans-serif;font-size:11px;color:rgba(255,255,255,0.6);letter-spacing:2px;text-transform:uppercase;}
+  .lock-body{padding:32px;}
+  .lock-error{color:#c0392b;font-family:'Lato',sans-serif;font-size:12px;margin-top:10px;text-align:center;display:none;}
+
+  /* COORDINATOR LINK - subtle in footer */
+  .coord-link{font-family:'Lato',sans-serif;font-size:8px;letter-spacing:2px;color:rgba(255,255,255,0.15);text-transform:uppercase;cursor:pointer;margin-top:12px;display:inline-block;}
+  .coord-link:hover{color:rgba(255,255,255,0.4);}
+</style>
+</head>
+<body>
+
+<!-- ══ NEWSLETTER ══ -->
+<div id="page-newsletter" class="page active">
+<div class="newsletter">
+  <div class="header">
+    <div class="header-eyebrow">Virtuous Sisters' Fellowship</div>
+    <div class="newsletter-title">The VSF Digest</div>
+    <div class="title-rule"></div>
+    <div class="newsletter-sub">Your Weekly Chronicle of All Things Virtuous</div>
+    <div class="issue-meta">
+      <span>Dispatch No. 001</span><span class="sep">·</span>
+      <span>20th May 2026</span><span class="sep">·</span>
+      <span>Birmingham</span>
+    </div>
+  </div>
+  <div class="opening">
+    <div class="section-tag">From Your Devoted Scribe</div>
+    <p>Dear Most Esteemed Sisters,<br><br>
+    It is with the greatest delight and deepest honour that I bring you the very first edition of <em>The VSF Digest</em> — your weekly dispatch of all things virtuous, uplifting and utterly essential to the well-informed sister.<br><br>
+    The season before us is rich with purpose and possibility. A most powerful word was delivered last Sunday, exciting events are on the horizon, and your Scribe has a question or two for you before we are done. Settle in, dear sisters — there is much to report!</p>
+    <div class="opening-sign">— Your Devoted Scribe 🤍</div>
+  </div>
+  <div class="section">
+    <div class="section-tag-dark">Sunday Recap</div>
+    <div class="section-heading">In His Presence</div>
+    <div class="section-meta">1 Samuel 16: 1–13 · 17th May 2026</div>
+    <p>Last Sunday's message drew from one of Scripture's most compelling stories — the moment God sent Samuel to anoint a new king, and passed over every tall, impressive, seemingly qualified son of Jesse, to find young David quietly tending his sheep in the field.</p>
+    <p>While Saul's downfall was rooted in pride and an obsession with how others saw him, David's story begins with a heart fully surrendered to God. The word to each of us this week is simple and searching — whose approval are we truly living for?</p>
+    <div class="takeaways">
+      <div class="takeaways-header">Key Takeaways</div>
+      <div class="takeaway"><span class="takeaway-num">1</span><span class="takeaway-text">God looks at the heart, not outward appearance. True anointing flows from surrender, not status.</span></div>
+      <div class="takeaway"><span class="takeaway-num">2</span><span class="takeaway-text">Saul's obsession with how people saw him cost him his kingdom. Beware of people-pleasing over obedience.</span></div>
+      <div class="takeaway"><span class="takeaway-num">3</span><span class="takeaway-text">David was found faithful in the hidden place. Where you are right now is preparing you for where God is taking you.</span></div>
+    </div>
+    <p style="margin-top:18px;font-style:italic;font-size:15px;color:var(--text-mid);">Watch the full message on YouTube — search <strong>@lffog</strong></p>
+  </div>
+  <div class="section">
+    <div class="section-tag-dark">Coming Up</div>
+    <div class="event">
+      <div class="event-header"><span class="event-date">8th August 2026 · 12:00 PM – 4:00 PM</span><span class="event-badge">Save the Date</span></div>
+      <div class="event-body">
+        <div class="event-title">Sisters Connect & Picnic</div>
+        <div class="event-text">Mark your calendars! The VSF Birmingham Sisters Connect & Picnic is coming — an afternoon of fellowship, laughter, food and empowerment awaits.<br><br>
+        The EXCO is finalising discussion topics from a wonderful shortlist — <em>Finance & Growing Your Wealth, Self-Love & Self-Care, Empowerment, Time Management, Aerobics & Fitness</em> and <em>Work-Life Balance.</em> Watch this space!</div>
+      </div>
+    </div>
+    <div class="event">
+      <div class="event-header"><span class="event-date">Picnic Prep · Action Required</span><span class="event-badge">Respond Now</span></div>
+      <div class="event-body">
+        <div class="event-title">What Are You Bringing?</div>
+        <div class="event-text">Every great picnic needs every great sister to contribute! Tap below to add your name and what you'll be bringing. Also remember to come with mats and games!</div>
+        <button class="btn" onclick="showPage('page-picnic')">Sign Up Here →</button>
+      </div>
+    </div>
+    <div class="event">
+      <div class="event-header"><span class="event-date">Deadline · 31st May 2026</span><span class="event-badge">Urgent</span></div>
+      <div class="event-body">
+        <div class="event-title">Father's Day Special Shout-Out</div>
+        <div class="event-text">Recordings for the Father's Day Special compilation are being collected. Submit before the 31st May deadline so we can honour the fathers in our lives in the most memorable way!</div>
+      </div>
+    </div>
+    <div class="notice">
+      <div class="notice-title">Reminder — Dues Payment</div>
+      <div class="notice-text">Dear sisters, the smooth running of all our upcoming events depends on each of us playing our part. Please pay your dues promptly — it is an investment in this sisterhood and everything we are building together.</div>
+    </div>
+  </div>
+  <div class="poll-section">
+    <div class="section-tag-dark">Your Voice Matters</div>
+    <div class="section-heading" style="margin-bottom:16px;">What Would You Like More of?</div>
+    <div class="poll-intro">As your new Publicity and Social Media Coordinator gets to work, we want to hear directly from you. Tap below to cast your vote — it only takes a moment!</div>
+    <div class="poll-grid">
+      <div class="poll-item"><span class="poll-n">1</span><span class="poll-label">Weekly Games & Challenges</span></div>
+      <div class="poll-item"><span class="poll-n">2</span><span class="poll-label">Health & Wellness Tips</span></div>
+      <div class="poll-item"><span class="poll-n">3</span><span class="poll-label">Empowerment & Career Content</span></div>
+      <div class="poll-item"><span class="poll-n">4</span><span class="poll-label">Prayer & Devotional Posts</span></div>
+      <div class="poll-item"><span class="poll-n">5</span><span class="poll-label">Sister Spotlights & Testimonies</span></div>
+      <div class="poll-item"><span class="poll-n">6</span><span class="poll-label">Fun & Lighthearted Content</span></div>
+    </div>
+    <div class="btn-center"><button class="btn" onclick="showPage('page-poll')">Cast Your Vote →</button></div>
+  </div>
+  <div class="footer">
+    <div class="footer-verse">"She is clothed with strength and dignity,<br>and she laughs without fear of the future."</div>
+    <div class="footer-ref">Proverbs 31:25</div>
+    <div class="footer-rule"></div>
+    <div class="footer-org">VSF Birmingham · LF Fountain of Grace · Dispatch 001 · 20 May 2026</div>
+    <div class="coord-link" onclick="showPage('page-lock')">⚙</div>
+  </div>
+</div>
+</div>
+
+<!-- ══ PICNIC FORM ══ -->
+<div id="page-picnic" class="page">
+<div class="form-card">
+  <div class="form-header">
+    <div class="tag">VSF Birmingham · Sisters Connect</div>
+    <h1>Picnic Food Sign-Up</h1>
+    <p>8th August 2026 · 12:00 PM – 4:00 PM</p>
+  </div>
+  <div class="form-body">
+    <span class="back-link" onclick="showPage('page-newsletter')">← Back to Digest</span>
+    <div id="picnic-form-area">
+      <div class="field"><label>Your Name</label><input type="text" id="picnic-name" placeholder="Enter your full name"></div>
+      <div class="field"><label>What will you bring?</label><textarea id="picnic-items" placeholder="e.g. Jollof rice, Salad, Drinks..."></textarea></div>
+      <button class="btn" onclick="submitPicnic()" style="width:100%">Submit My Contribution</button>
+      <div class="responses">
+        <div class="responses-title">Sisters Signed Up So Far</div>
+        <div id="picnic-list"><div class="no-entries">No entries yet — be the first!</div></div>
+      </div>
+    </div>
+    <div id="picnic-success" style="display:none">
+      <div class="success-msg"><h2>Thank you! 🌿</h2><p>Your contribution has been recorded.<br>See you at the picnic, sister!</p></div>
+      <div class="responses">
+        <div class="responses-title">Sisters Signed Up So Far</div>
+        <div id="picnic-success-list"></div>
+      </div>
+      <div style="text-align:center;margin-top:20px;"><button class="btn" onclick="showPage('page-newsletter')">Back to Digest</button></div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ══ POLL ══ -->
+<div id="page-poll" class="page">
+<div class="form-card">
+  <div class="form-header">
+    <div class="tag">VSF Birmingham · Your Voice Matters</div>
+    <h1>What Would You Like More of?</h1>
+    <p>Select all that apply</p>
+  </div>
+  <div class="form-body">
+    <span class="back-link" onclick="showPage('page-newsletter')">← Back to Digest</span>
+    <div id="poll-vote-area">
+      <div class="option" onclick="toggleOpt(this)" data-val="Weekly Games & Challenges"><div class="option-check"></div><span class="option-num">1</span><span class="option-label">Weekly Games & Challenges</span></div>
+      <div class="option" onclick="toggleOpt(this)" data-val="Health & Wellness Tips"><div class="option-check"></div><span class="option-num">2</span><span class="option-label">Health & Wellness Tips</span></div>
+      <div class="option" onclick="toggleOpt(this)" data-val="Empowerment & Career Content"><div class="option-check"></div><span class="option-num">3</span><span class="option-label">Empowerment & Career Content</span></div>
+      <div class="option" onclick="toggleOpt(this)" data-val="Prayer & Devotional Posts"><div class="option-check"></div><span class="option-num">4</span><span class="option-label">Prayer & Devotional Posts</span></div>
+      <div class="option" onclick="toggleOpt(this)" data-val="Sister Spotlights & Testimonies"><div class="option-check"></div><span class="option-num">5</span><span class="option-label">Sister Spotlights & Testimonies</span></div>
+      <div class="option" onclick="toggleOpt(this)" data-val="Fun & Lighthearted Content"><div class="option-check"></div><span class="option-num">6</span><span class="option-label">Fun & Lighthearted Content</span></div>
+      <button class="btn" onclick="submitPoll()" style="width:100%;margin-top:20px;">Submit My Vote</button>
+    </div>
+    <div id="poll-results" style="display:none">
+      <div class="success-msg" style="margin-bottom:20px;"><h2>Thank you for voting! 🤍</h2><p>Here's what the sisters are saying so far</p></div>
+      <div id="results-bars"></div>
+      <div style="text-align:center;margin-top:24px;"><button class="btn" onclick="showPage('page-newsletter')">Back to Digest</button></div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ══ LOCK SCREEN ══ -->
+<div id="page-lock" class="page">
+<div class="lock-screen">
+  <div class="lock-header">
+    <h1>Coordinator Access</h1>
+    <p>VSF Birmingham · Restricted</p>
+  </div>
+  <div class="lock-body">
+    <div class="field">
+      <label>Password</label>
+      <input type="password" id="pwd-input" placeholder="Enter coordinator password" onkeydown="if(event.key==='Enter')checkPwd()">
+    </div>
+    <button class="btn" onclick="checkPwd()" style="width:100%">Enter Dashboard</button>
+    <div class="lock-error" id="pwd-error">Incorrect password. Please try again.</div>
+    <div style="text-align:center;margin-top:20px;">
+      <span class="back-link" onclick="showPage('page-newsletter')">← Back to Digest</span>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ══ DASHBOARD ══ -->
+<div id="page-dashboard" class="page">
+<div class="dashboard">
+  <div class="dash-header">
+    <h1>Coordinator Dashboard</h1>
+    <p>VSF Birmingham · Dispatch 001 · 20 May 2026</p>
+  </div>
+  <div class="dash-body">
+
+    <!-- Stats -->
+    <div class="dash-section">
+      <div class="dash-section-title">Overview</div>
+      <div class="dash-section-heading">Response Summary</div>
+      <div class="stat-row">
+        <div class="stat-box">
+          <div class="stat-num" id="stat-picnic">0</div>
+          <div class="stat-label">Picnic Sign-Ups</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num" id="stat-poll">0</div>
+          <div class="stat-label">Poll Votes</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Picnic List -->
+    <div class="dash-section">
+      <div class="dash-section-title">Picnic Sign-Up</div>
+      <div class="dash-section-heading">Who's Bringing What</div>
+      <div id="dash-picnic-list"><div class="no-entries">No entries yet.</div></div>
+    </div>
+
+    <!-- Poll Results -->
+    <div class="dash-section">
+      <div class="dash-section-title">Poll Results</div>
+      <div class="dash-section-heading">What Sisters Want More Of</div>
+      <div id="dash-poll-results"><div class="no-entries">No votes yet.</div></div>
+    </div>
+
+    <div class="dash-section" style="text-align:center;">
+      <button class="btn" onclick="refreshDash()">Refresh Data</button>
+      &nbsp;
+      <button class="btn" style="background:var(--text-light);" onclick="showPage('page-newsletter')">Back to Digest</button>
+    </div>
+  </div>
+</div>
+</div>
+
+<script>
+  const PICNIC_KEY='vsf-picnic-v1', POLL_KEY='vsf-poll-v1';
+  const POLL_OPTS=['Weekly Games & Challenges','Health & Wellness Tips','Empowerment & Career Content','Prayer & Devotional Posts','Sister Spotlights & Testimonies','Fun & Lighthearted Content'];
+  const COORD_PWD='VSF2026';
+
+  function showPage(id){
+    document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    window.scrollTo(0,0);
+    if(id==='page-dashboard') refreshDash();
+  }
+
+  function checkPwd(){
+    const val=document.getElementById('pwd-input').value;
+    if(val===COORD_PWD){
+      document.getElementById('pwd-input').value='';
+      document.getElementById('pwd-error').style.display='none';
+      showPage('page-dashboard');
+    } else {
+      document.getElementById('pwd-error').style.display='block';
+    }
+  }
+
+  /* PICNIC */
+  async function getPicnic(){try{const r=await window.storage.get(PICNIC_KEY,true);return r?JSON.parse(r.value):[]}catch{return[];}}
+  async function savePicnic(d){try{await window.storage.set(PICNIC_KEY,JSON.stringify(d),true);}catch(e){console.error(e);}}
+  function renderPicnic(data,id){
+    const el=document.getElementById(id);
+    if(!data.length){el.innerHTML='<div class="no-entries">No entries yet — be the first!</div>';return;}
+    el.innerHTML=data.map(r=>`<div class="response-item"><div class="response-name">${r.name}</div><div class="response-item-text">${r.items}</div></div>`).join('');
+  }
+  async function submitPicnic(){
+    const name=document.getElementById('picnic-name').value.trim(),items=document.getElementById('picnic-items').value.trim();
+    if(!name||!items){alert('Please fill in both fields.');return;}
+    const data=await getPicnic();data.push({name,items});await savePicnic(data);
+    renderPicnic(data,'picnic-success-list');
+    document.getElementById('picnic-form-area').style.display='none';
+    document.getElementById('picnic-success').style.display='block';
+  }
+  getPicnic().then(d=>renderPicnic(d,'picnic-list'));
+
+  /* POLL */
+  function toggleOpt(el){el.classList.toggle('selected');}
+  async function getVotes(){try{const r=await window.storage.get(POLL_KEY,true);return r?JSON.parse(r.value):{}}catch{return{};}}
+  async function saveVotes(d){try{await window.storage.set(POLL_KEY,JSON.stringify(d),true);}catch(e){console.error(e);}}
+  function renderResults(votes,containerId){
+    const el=document.getElementById(containerId);
+    const total=Object.values(votes).reduce((a,b)=>a+b,0)||1;
+    if(!Object.keys(votes).length){el.innerHTML='<div class="no-entries">No votes yet.</div>';return;}
+    el.innerHTML=POLL_OPTS.map(opt=>{
+      const count=votes[opt]||0,pct=Math.round((count/total)*100);
+      return`<div class="result-row"><div class="result-label">${opt}<span>${count} vote${count!==1?'s':''}</span></div><div class="bar-bg"><div class="bar-fill" style="width:${pct}%"></div></div></div>`;
+    }).join('');
+  }
+  async function submitPoll(){
+    const selected=[...document.querySelectorAll('.option.selected')].map(el=>el.dataset.val);
+    if(!selected.length){alert('Please select at least one option.');return;}
+    const votes=await getVotes();selected.forEach(s=>{votes[s]=(votes[s]||0)+1;});await saveVotes(votes);
+    renderResults(votes,'results-bars');
+    document.getElementById('poll-vote-area').style.display='none';
+    document.getElementById('poll-results').style.display='block';
+  }
+
+  /* DASHBOARD */
+  async function refreshDash(){
+    const picnic=await getPicnic();
+    const votes=await getVotes();
+    const totalVotes=Object.values(votes).reduce((a,b)=>a+b,0);
+    document.getElementById('stat-picnic').textContent=picnic.length;
+    document.getElementById('stat-poll').textContent=totalVotes;
+    renderPicnic(picnic,'dash-picnic-list');
+    renderResults(votes,'dash-poll-results');
+  }
+</script>
+</body>
+</html>
